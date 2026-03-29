@@ -1,0 +1,30 @@
+# Stack para o Next.js no Shipyard: shipyard.route manda o prefixo HTTP para a 1ª porta do serviço (3000).
+# Local: docker compose up -d --build  →  http://localhost:3000
+#
+# Se o Shipyard já usar uma rede externa chamada "shipyard", troque a seção networks por:
+#   networks:
+#     default:
+#       name: shipyard
+#       external: true
+
+name: demo-shipyard
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: demo-shipyard-web
+    labels:
+      shipyard.route: "/"
+      shipyard.primary-route: "true"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - shipyard
+
+networks:
+  shipyard:
+    name: shipyard
+    driver: bridge
